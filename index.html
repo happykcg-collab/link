@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Obsidian Redirector</title>
+</head>
+<body>
+    <p>옵시디언으로 이동 중입니다...</p>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const target = urlParams.get('url');
+        if (target && target.startsWith('obsidian://')) {
+            window.location.href = target;
+            // 이동 후 브라우저 창을 자동으로 닫고 싶다면 아래 주석 해제 (모바일은 작동 안 할 수 있음)
+            // setTimeout(() => { window.close(); }, 500);
+        } else {
+            document.body.innerHTML = "<p>유효한 옵시디언 링크가 없습니다.</p>";
+        }
+    </script>
+</body>
+</html>
